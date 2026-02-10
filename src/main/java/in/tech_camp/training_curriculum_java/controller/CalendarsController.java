@@ -1,9 +1,11 @@
 package in.tech_camp.training_curriculum_java.controller;
 
 import java.time.LocalDate;
+import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import org.springframework.stereotype.Controller;
@@ -43,7 +45,7 @@ public class CalendarsController {
       newPlan.setPlan(planForm.getPlan());
       planRepository.insert(newPlan);
     }
-    return "redirect:/calendars";
+    return "redirect:/";
   }
 
   private List<Map<String, Object>> getWeek() {
@@ -67,6 +69,7 @@ public class CalendarsController {
 
       dayMap.put("month", currentDate.getMonthValue());
       dayMap.put("date", currentDate.getDayOfMonth());
+      dayMap.put("dayOfWeek", "(" + currentDate.getDayOfWeek().getDisplayName(TextStyle.NARROW_STANDALONE, Locale.JAPANESE) + ")");
       dayMap.put("plans", todayPlans);
 
       weekDays.add(dayMap);
