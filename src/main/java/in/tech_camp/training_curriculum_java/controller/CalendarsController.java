@@ -31,7 +31,7 @@ public class CalendarsController {
   @GetMapping("/")
   public String index(Model model) {
     model.addAttribute("planForm", new PlanForm());
-    List<Map<String, Object>> weekDays = get_week();
+    List<Map<String, Object>> weekDays = getWeek();
     model.addAttribute("weekDays", weekDays);
     return "calendars/index";
   }
@@ -48,7 +48,7 @@ public class CalendarsController {
     return "redirect:/";
   }
 
-  private List<Map<String, Object>> get_week() {
+  private List<Map<String, Object>> getWeek() {
     List<Map<String, Object>> weekDays = new ArrayList<>();
 
     LocalDate todaysDate = LocalDate.now();
@@ -57,7 +57,7 @@ public class CalendarsController {
     String[] wdays = {"(日)", "(月)", "(火)", "(水)", "(木)", "(金)", "(土)"};
 
     for (int x = 0; x < 7; x++) {
-      Map<String, Object> day_map = new HashMap<String, Object>();
+      Map<String, Object> dayMap = new HashMap<>();
       LocalDate currentDate = todaysDate.plusDays(x);
 
       List<String> todayPlans = new ArrayList<>();
@@ -67,12 +67,12 @@ public class CalendarsController {
           }
       }
 
-      day_map.put("month", currentDate.getMonthValue());
-      day_map.put("date", currentDate.getDayOfMonth());
-      day_map.put("dayOfWeek", "(" + currentDate.getDayOfWeek().getDisplayName(TextStyle.NARROW_STANDALONE, Locale.JAPANESE) + ")");
-      day_map.put("plans", todayPlans);
+      dayMap.put("month", currentDate.getMonthValue());
+      dayMap.put("date", currentDate.getDayOfMonth());
+      dayMap.put("dayOfWeek", "(" + currentDate.getDayOfWeek().getDisplayName(TextStyle.NARROW_STANDALONE, Locale.JAPANESE) + ")");
+      dayMap.put("plans", todayPlans);
 
-      weekDays.add(day_map);
+      weekDays.add(dayMap);
     }
 
     return weekDays;
